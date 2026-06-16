@@ -1,94 +1,114 @@
-'use client'
+"use client";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, X } from 'lucide-react';
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 
 export default function NavigationBar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
 
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isScrolled, setIsScrolled] = useState(false);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            if (window.scrollY > 50) {
-                setIsScrolled(true);
-            } else {
-                setIsScrolled(false);
-            }
-        };
-
-        window.addEventListener('scroll', handleScroll);
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-        };
-    }, []);
-
-    const toggleMenu = () => {
-        setIsMenuOpen(!isMenuOpen);
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
     };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-    const menuItems = [
-        { name: 'Início', href: '/' },
-        { name: 'Sobre', href: '/sobre' },
-        { name: 'Experiência', href: '/experiencia' },
-        { name: 'Contato', href: '/contato' },
-        { name: 'Currículo', href: '/curriculo' },
-    ];
+  // Fecha o menu ao mudar de rota
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
 
-    return (
-        <header
-            className="fixed w-full z-50 transition-all duration-300 bg-black/10 shadow-md backdrop-blur-md border-b-2 border-white/5"
-        >
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center py-4">
-                    <a href="/" className="flex items-center">
-                        <div className="font-serif text-2xl font-bold  transition-colors duration-300">
-                            Dev Rubens
-                        </div>
-                    </a>
+  const menuItems = [
+    { name: "Início", href: "/" },
+    { name: "Sobre", href: "/sobre" },
+    { name: "Experiência", href: "/experiencia" },
+    { name: "Contato", href: "/contato" },
+    //{ name: "Currículo", href: "/curriculo" },
+  ];
 
-                    {/* Desktop Navigation */}
-                    <nav className="hidden md:flex items-center space-x-8">
-                        {menuItems.map((item) => (
-                            <a
-                                key={item.name}
-                                href={item.href}
-                                className="text-sm font-medium  transition-colors duration-300 hover:bg-white/10 rounded-xl p-2"
-                            >
-                                {item.name}
-                            </a>
-                        ))}
-                    </nav>
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
-                    {/* Mobile Navigation Toggle */}
-                    <button
-                        onClick={toggleMenu}
-                        className="md:hidden flex items-center"
-                        aria-label="Toggle menu"
-                    >
-                        {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                    </button>
-                </div>
+  return (
+    <header
+      className={`fixed w-full z-50 transition-all duration-300 border-b border-white/5
+                ${
+                  isScrolled
+                    ? "bg-black/40 shadow-lg backdrop-blur-lg"
+                    : "bg-black/10 backdrop-blur-md"
+                }`}
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-32">
+          {/* Logo */}
+          <Link
+            href="/"
+            className="font-normal text-6xl font-bold tracking-tight hover:opacity-80 transition-opacity duration-200"
+          >
+            Dev <span className="text-blue-400">Rubens</span>
+          </Link>
 
-                {/* Mobile Navigation Menu */}
-                {isMenuOpen && (
-                    <div className="md:hidden py-4 animate-fade-in">
-                        <div className="flex flex-col space-y-4">
-                            {menuItems.map((item) => (
-                                <Link
-                                    key={item.name}
-                                    href={item.href}
-                                    className="text-base font-medium transition-colors duration-300 hover:bg-white/10 p-1 rounded-xl"
-                                    onClick={() => setIsMenuOpen(false)}
-                                >
-                                    {item.name}
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-1">
+            {menuItems.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`relative text-lg font-medium px-3 py-2 rounded-lg transition-all duration-200
+                                    ${
+                                      isActive(item.href)
+                                        ? "text-white bg-white/15"
+                                        : "text-white/70 hover:text-white hover:bg-white/10"
+                                    }`}
+              >
+                {item.name}
+                {/* Underline indicator na página ativa */}
+                {isActive(item.href) && (
+                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-blue-400" />
                 )}
-            </div>
-        </header>
-    );
+              </Link>
+            ))}
+          </nav>
+
+          {/* Mobile Toggle */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg hover:bg-white/10 transition-colors duration-200"
+            aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={isMenuOpen}
+          >
+            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        <div
+          className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out
+                        ${isMenuOpen ? "max-h-80 opacity-100 pb-4" : "max-h-0 opacity-0"}`}
+        >
+          <nav className="flex flex-col gap-1 pt-2">
+            {menuItems.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`text-sm font-medium px-3 py-2.5 rounded-lg transition-all duration-200
+                                    ${
+                                      isActive(item.href)
+                                        ? "text-white bg-white/15 border-l-2 border-blue-400"
+                                        : "text-white/70 hover:text-white hover:bg-white/10"
+                                    }`}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
 }
+
