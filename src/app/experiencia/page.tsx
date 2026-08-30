@@ -23,8 +23,9 @@ const projects = [
   {
     id: "tcc",
     tag: "Em desenvolvimento",
-    tagColor: "text-yellow-400 border-yellow-400/30 bg-yellow-400/5",
-    dotColor: "bg-yellow-400",
+    tagColor:
+      "text-yellow-700 border-yellow-600/30 bg-yellow-500/10 dark:text-yellow-400 dark:border-yellow-400/30 dark:bg-yellow-400/5",
+    dotColor: "bg-yellow-600 dark:bg-yellow-400",
     title: "MonitorEdu — TCC",
     description:
       "Plataforma educacional desenvolvida como Trabalho de Conclusão de Curso na ETEC Prof. Camargo Aranha. Um sistema de monitoramento e apoio ao aprendizado, construído com arquitetura full-stack moderna.",
@@ -41,8 +42,9 @@ const projects = [
   {
     id: "fotosocial",
     tag: "Concluído",
-    tagColor: "text-green-400 border-green-400/30 bg-green-400/5",
-    dotColor: "bg-green-400",
+    tagColor:
+      "text-green-700 border-green-600/30 bg-green-500/10 dark:text-green-400 dark:border-green-400/30 dark:bg-green-400/5",
+    dotColor: "bg-green-600 dark:bg-green-400",
     title: "FotoSocial",
     description:
       "Rede social minimalista focada exclusivamente no compartilhamento de fotos. Usuários podem criar conta, fazer login e publicar imagens em uma galeria pessoal.",
@@ -59,8 +61,9 @@ const projects = [
   {
     id: "jogo-velha",
     tag: "Concluído",
-    tagColor: "text-green-400 border-green-400/30 bg-green-400/5",
-    dotColor: "bg-green-400",
+    tagColor:
+      "text-green-700 border-green-600/30 bg-green-500/10 dark:text-green-400 dark:border-green-400/30 dark:bg-green-400/5",
+    dotColor: "bg-green-600 dark:bg-green-400",
     title: "Jogo da Velha — React",
     description:
       "Implementação clássica do Jogo da Velha construída com React.js. Um projeto de estudo para aprofundar componentização, estado e lógica de jogo no React.",
@@ -76,8 +79,9 @@ const projects = [
   {
     id: "diamond-finder",
     tag: "Concluído",
-    tagColor: "text-green-400 border-green-400/30 bg-green-400/5",
-    dotColor: "bg-green-400",
+    tagColor:
+      "text-green-700 border-green-600/30 bg-green-500/10 dark:text-green-400 dark:border-green-400/30 dark:bg-green-400/5",
+    dotColor: "bg-green-600 dark:bg-green-400",
     title: "DiamondFinder",
     description:
       "Jogo desenvolvido em C++ onde o objetivo é encontrar diamantes espalhados pelo mapa. Projeto de estudo de programação de sistemas e lógica de games com linguagem de baixo nível.",
@@ -93,8 +97,9 @@ const projects = [
   {
     id: "roleta-russa",
     tag: "Concluído",
-    tagColor: "text-green-400 border-green-400/30 bg-green-400/5",
-    dotColor: "bg-green-400",
+    tagColor:
+      "text-green-700 border-green-600/30 bg-green-500/10 dark:text-green-400 dark:border-green-400/30 dark:bg-green-400/5",
+    dotColor: "bg-green-600 dark:bg-green-400",
     title: "RoletaRussa",
     description:
       "Jogo de Roleta Russa desenvolvido em Python com Pygame. Demonstra uso de biblioteca gráfica para criar experiências interativas com Python.",
@@ -147,12 +152,12 @@ export default function Experiencia() {
         {/* Header */}
         <FadeIn delay={100}>
           <div className="mb-14">
-            <span className="font-mono text-xs text-blue-400 tracking-widest uppercase">
+            <span className="font-mono text-xs text-blue-600 dark:text-blue-400 tracking-widest uppercase">
               ./experiencia
             </span>
             <h1 className="font-mono text-4xl sm:text-5xl font-bold mt-3 leading-tight">
               Projetos
-              <span className="block text-white/40 text-xl font-normal mt-1">
+              <span className="block text-foreground/60 text-xl font-normal mt-1">
                 GitHub + Freelance — o que construí até aqui
               </span>
             </h1>
@@ -161,7 +166,7 @@ export default function Experiencia() {
 
         {/* GitHub Projects */}
         <FadeIn delay={200}>
-          <h2 className="font-mono text-xs text-blue-400 tracking-widest uppercase mb-6">
+          <h2 className="font-mono text-xs text-blue-600 dark:text-blue-400 tracking-widest uppercase mb-6">
             // projetos pessoais — github.com/nothnada
           </h2>
         </FadeIn>
@@ -169,15 +174,15 @@ export default function Experiencia() {
         <div className="flex flex-col gap-5 mb-16">
           {projects.map((project, i) => (
             <FadeIn key={project.id} delay={250 + i * 80}>
-              <div className="group p-5 rounded-xl border border-white/10 hover:border-blue-400/30 transition-all duration-200">
+              <div className="group p-5 rounded-xl border border-foreground/10 hover:border-blue-500/40 dark:hover:border-blue-400/30 transition-all duration-200">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
                   <div className="flex items-start gap-3">
                     {/* status dot */}
                     <span
-                      className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${project.dotColor} ${project.dotColor === "bg-yellow-400" ? "animate-pulse" : ""}`}
+                      className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${project.dotColor} ${project.id === "tcc" ? "animate-pulse" : ""}`}
                     />
                     <div>
-                      <h3 className="font-mono font-bold text-white text-base leading-tight">
+                      <h3 className="font-mono font-bold text-foreground text-base leading-tight">
                         {project.title}
                       </h3>
                       <span
@@ -190,7 +195,7 @@ export default function Experiencia() {
 
                   <div className="flex items-center gap-3 sm:shrink-0">
                     {project.stars > 0 && (
-                      <span className="font-mono text-xs text-white/30 flex items-center gap-1">
+                      <span className="font-mono text-xs text-foreground/50 flex items-center gap-1">
                         ★ {project.stars}
                       </span>
                     )}
@@ -198,21 +203,21 @@ export default function Experiencia() {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-xs px-3 py-1.5 rounded-lg border border-white/20 text-white/60 hover:text-white hover:border-blue-400/50 transition-all duration-200"
+                      className="font-mono text-xs px-3 py-1.5 rounded-lg border border-foreground/20 text-foreground/70 hover:text-foreground hover:border-blue-500/60 dark:hover:border-blue-400/50 transition-all duration-200"
                     >
                       ver no GitHub ↗
                     </a>
                   </div>
                 </div>
 
-                <p className="font-mono text-sm text-white/60 leading-relaxed mb-4 pl-5">
+                <p className="font-mono text-sm text-foreground/70 leading-relaxed mb-4 pl-5">
                   {project.description}
                 </p>
 
                 <ul className="flex flex-col gap-1.5 mb-4 pl-5">
                   {project.highlights.map((h, j) => (
-                    <li key={j} className="font-mono text-xs text-white/40 flex gap-2">
-                      <span className="text-blue-400 shrink-0">▸</span>
+                    <li key={j} className="font-mono text-xs text-foreground/60 flex gap-2">
+                      <span className="text-blue-600 dark:text-blue-400 shrink-0">▸</span>
                       <span>{h}</span>
                     </li>
                   ))}
@@ -222,7 +227,7 @@ export default function Experiencia() {
                   {project.techs.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-xs px-2 py-0.5 rounded-md bg-white/5 text-white/50 border border-white/10"
+                      className="font-mono text-xs px-2 py-0.5 rounded-md bg-foreground/5 text-foreground/60 border border-foreground/10"
                     >
                       {tech}
                     </span>
@@ -235,7 +240,7 @@ export default function Experiencia() {
 
         {/* Freelance Projects */}
         <FadeIn delay={700}>
-          <h2 className="font-mono text-xs text-blue-400 tracking-widest uppercase mb-6">
+          <h2 className="font-mono text-xs text-blue-600 dark:text-blue-400 tracking-widest uppercase mb-6">
             // projetos freelance — clientes reais
           </h2>
         </FadeIn>
@@ -243,19 +248,19 @@ export default function Experiencia() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
           {freelanceProjects.map((proj, i) => (
             <FadeIn key={proj.title} delay={750 + i * 70}>
-              <div className="h-full p-5 rounded-xl border border-white/10 hover:border-blue-400/30 transition-all duration-200 flex flex-col gap-3">
+              <div className="h-full p-5 rounded-xl border border-foreground/10 hover:border-blue-500/40 dark:hover:border-blue-400/30 transition-all duration-200 flex flex-col gap-3">
                 <div>
-                  <p className="font-mono font-bold text-white text-sm">{proj.title}</p>
-                  <p className="font-mono text-xs text-white/30 mt-0.5">{proj.period}</p>
+                  <p className="font-mono font-bold text-foreground text-sm">{proj.title}</p>
+                  <p className="font-mono text-xs text-foreground/50 mt-0.5">{proj.period}</p>
                 </div>
-                <p className="font-mono text-xs text-white/55 leading-relaxed flex-1">
+                <p className="font-mono text-xs text-foreground/70 leading-relaxed flex-1">
                   {proj.description}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {proj.techs.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-xs px-2 py-0.5 rounded-md bg-white/5 text-white/40 border border-white/10"
+                      className="font-mono text-xs px-2 py-0.5 rounded-md bg-foreground/5 text-foreground/60 border border-foreground/10"
                     >
                       {tech}
                     </span>
@@ -268,8 +273,8 @@ export default function Experiencia() {
 
         {/* CTA */}
         <FadeIn delay={1000}>
-          <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between border-t border-white/10 pt-10">
-            <p className="font-mono text-sm text-white/40">
+          <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between border-t border-foreground/10 pt-10">
+            <p className="font-mono text-sm text-foreground/60">
               Veja todos os repositórios no GitHub →
             </p>
             <div className="flex gap-3">
@@ -277,13 +282,13 @@ export default function Experiencia() {
                 href="https://github.com/nothnada"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-sm px-5 py-2.5 rounded-lg bg-blue-500 hover:bg-blue-400 text-white transition-colors duration-200"
+                className="font-mono text-sm px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 dark:bg-blue-500 dark:hover:bg-blue-400 text-white transition-colors duration-200"
               >
                 github.com/nothnada ↗
               </a>
               <a
                 href="/contato"
-                className="font-mono text-sm px-5 py-2.5 rounded-lg border border-white/20 hover:bg-white/10 transition-colors duration-200"
+                className="font-mono text-sm px-5 py-2.5 rounded-lg border border-foreground/20 hover:bg-foreground/10 transition-colors duration-200"
               >
                 Contato →
               </a>

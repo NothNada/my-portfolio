@@ -45,12 +45,12 @@ export default function Sobre() {
         {/* Header */}
         <FadeIn delay={100}>
           <div className="mb-14">
-            <span className="font-mono text-xs text-blue-400 tracking-widest uppercase">
+            <span className="font-mono text-xs text-blue-600 dark:text-blue-400 tracking-widest uppercase">
               ./sobre
             </span>
             <h1 className="font-mono text-4xl sm:text-5xl font-bold mt-3 leading-tight">
               Rubens Gabriel
-              <span className="block text-white/40 text-xl font-normal mt-1">
+              <span className="block text-foreground/60 text-xl font-normal mt-1">
                 Full-Stack Developer — São Paulo, BR
               </span>
             </h1>
@@ -59,13 +59,13 @@ export default function Sobre() {
 
         {/* Bio */}
         <FadeIn delay={200}>
-          <div className="mb-14 border-l-2 border-blue-400/50 pl-6">
-            <p className="font-mono text-white/70 text-base leading-relaxed">
+          <div className="mb-14 border-l-2 border-blue-600/50 dark:border-blue-400/50 pl-6">
+            <p className="font-mono text-foreground/80 text-base leading-relaxed">
               Desenvolvedor Full-Stack apaixonado por transformar ideias em produtos reais. Trabalho
               do zero ao deploy — do banco de dados ao pixel na tela — com foco em código limpo, UX
               funcional e entrega dentro do prazo.
             </p>
-            <p className="font-mono text-white/50 text-base leading-relaxed mt-4">
+            <p className="font-mono text-foreground/65 text-base leading-relaxed mt-4">
               Com mais de 5 anos construindo projetos freelance, já automatizei processos com bots,
               desenvolvi landing pages que convertem e integrei APIs de terceiros em sistemas que
               realmente funcionam. Atualmente estudando Desenvolvimento de Sistemas na ETEC e sempre
@@ -77,23 +77,23 @@ export default function Sobre() {
         {/* Skills */}
         <FadeIn delay={300}>
           <div className="mb-14">
-            <h2 className="font-mono text-xs text-blue-400 tracking-widest uppercase mb-6">
+            <h2 className="font-mono text-xs text-blue-600 dark:text-blue-400 tracking-widest uppercase mb-6">
               // stack técnica
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {skills.map((group) => (
                 <div
                   key={group.category}
-                  className="p-4 rounded-xl border border-white/10 hover:border-blue-400/30 transition-colors duration-200"
+                  className="p-4 rounded-xl border border-foreground/10 hover:border-blue-500/40 dark:hover:border-blue-400/30 transition-colors duration-200"
                 >
-                  <span className="font-mono text-xs text-blue-400 tracking-widest uppercase">
+                  <span className="font-mono text-xs text-blue-600 dark:text-blue-400 tracking-widest uppercase">
                     {group.category}
                   </span>
                   <div className="flex flex-wrap gap-2 mt-3">
                     {group.items.map((item) => (
                       <span
                         key={item}
-                        className="font-mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-white/60 border border-white/10"
+                        className="font-mono text-xs px-2.5 py-1 rounded-md bg-foreground/5 text-foreground/70 border border-foreground/10"
                       >
                         {item}
                       </span>
@@ -108,21 +108,21 @@ export default function Sobre() {
         {/* Education */}
         <FadeIn delay={500}>
           <div className="mb-14">
-            <h2 className="font-mono text-xs text-blue-400 tracking-widest uppercase mb-6">
+            <h2 className="font-mono text-xs text-blue-600 dark:text-blue-400 tracking-widest uppercase mb-6">
               // formação
             </h2>
             {education.map((edu) => (
               <div
                 key={edu.course}
-                className="p-5 rounded-xl border border-white/10 hover:border-blue-400/30 transition-colors duration-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+                className="p-5 rounded-xl border border-foreground/10 hover:border-blue-500/40 dark:hover:border-blue-400/30 transition-colors duration-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
               >
                 <div>
-                  <p className="font-mono font-bold text-white text-base">{edu.course}</p>
-                  <p className="font-mono text-blue-400 text-sm">{edu.institution}</p>
+                  <p className="font-mono font-bold text-foreground text-base">{edu.course}</p>
+                  <p className="font-mono text-blue-600 dark:text-blue-400 text-sm">{edu.institution}</p>
                 </div>
                 <div className="text-left sm:text-right">
-                  <p className="font-mono text-white/40 text-xs">{edu.period}</p>
-                  <p className="font-mono text-white/30 text-xs">{edu.location}</p>
+                  <p className="font-mono text-foreground/60 text-xs">{edu.period}</p>
+                  <p className="font-mono text-foreground/50 text-xs">{edu.location}</p>
                 </div>
               </div>
             ))}
@@ -131,9 +131,9 @@ export default function Sobre() {
 
         {/* Languages & CTA */}
         <FadeIn delay={600}>
-          <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between border-t border-white/10 pt-10">
+          <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between border-t border-foreground/10 pt-10">
             <div>
-              <h2 className="font-mono text-xs text-blue-400 tracking-widest uppercase mb-3">
+              <h2 className="font-mono text-xs text-blue-600 dark:text-blue-400 tracking-widest uppercase mb-3">
                 // idiomas
               </h2>
               <div className="flex gap-4">
@@ -142,8 +142,8 @@ export default function Sobre() {
                   { lang: "Inglês", level: "Intermediário" },
                 ].map((l) => (
                   <div key={l.lang} className="flex flex-col">
-                    <span className="font-mono text-sm text-white/70">{l.lang}</span>
-                    <span className="font-mono text-xs text-white/30">{l.level}</span>
+                    <span className="font-mono text-sm text-foreground/80">{l.lang}</span>
+                    <span className="font-mono text-xs text-foreground/50">{l.level}</span>
                   </div>
                 ))}
               </div>
@@ -152,13 +152,13 @@ export default function Sobre() {
             <div className="flex gap-3">
               <a
                 href="/contato"
-                className="font-mono text-sm px-5 py-2.5 rounded-lg bg-blue-500 hover:bg-blue-400 text-white transition-colors duration-200"
+                className="font-mono text-sm px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 dark:bg-blue-500 dark:hover:bg-blue-400 text-white transition-colors duration-200"
               >
                 Entrar em contato
               </a>
               <a
                 href="/curriculo"
-                className="font-mono text-sm px-5 py-2.5 rounded-lg border border-white/20 hover:bg-white/10 transition-colors duration-200"
+                className="font-mono text-sm px-5 py-2.5 rounded-lg border border-foreground/20 hover:bg-foreground/10 transition-colors duration-200"
               >
                 Ver currículo →
               </a>

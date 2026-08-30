@@ -35,11 +35,11 @@ export default function NavigationBar() {
 
   return (
     <header
-      className={`fixed w-full z-50 transition-all duration-300 border-b border-white/5
+      className={`fixed w-full z-50 transition-all duration-300 border-b border-foreground/10
                 ${
                   isScrolled
-                    ? "bg-black/40 shadow-lg backdrop-blur-lg"
-                    : "bg-black/10 backdrop-blur-md"
+                    ? "bg-background/80 shadow-lg backdrop-blur-lg"
+                    : "bg-background/60 backdrop-blur-md"
                 }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -49,7 +49,7 @@ export default function NavigationBar() {
             href="/"
             className="font-normal text-6xl font-bold tracking-tight hover:opacity-80 transition-opacity duration-200"
           >
-            Dev <span className="text-blue-400">Rubens</span>
+            Dev <span className="text-blue-600 dark:text-blue-400">Rubens</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -61,14 +61,14 @@ export default function NavigationBar() {
                 className={`relative text-lg font-medium px-3 py-2 rounded-lg transition-all duration-200
                                     ${
                                       isActive(item.href)
-                                        ? "text-white bg-white/15"
-                                        : "text-white/70 hover:text-white hover:bg-white/10"
+                                        ? "text-foreground bg-foreground/15"
+                                        : "text-foreground/70 hover:text-foreground hover:bg-foreground/10"
                                     }`}
               >
                 {item.name}
                 {/* Underline indicator na página ativa */}
                 {isActive(item.href) && (
-                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-blue-400" />
+                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-blue-600 dark:bg-blue-400" />
                 )}
               </Link>
             ))}
@@ -77,7 +77,7 @@ export default function NavigationBar() {
           {/* Mobile Toggle */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg hover:bg-white/10 transition-colors duration-200"
+            className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg text-foreground hover:bg-foreground/10 transition-colors duration-200"
             aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={isMenuOpen}
           >
@@ -98,8 +98,8 @@ export default function NavigationBar() {
                 className={`text-sm font-medium px-3 py-2.5 rounded-lg transition-all duration-200
                                     ${
                                       isActive(item.href)
-                                        ? "text-white bg-white/15 border-l-2 border-blue-400"
-                                        : "text-white/70 hover:text-white hover:bg-white/10"
+                                        ? "text-foreground bg-foreground/15 border-l-2 border-blue-600 dark:border-blue-400"
+                                        : "text-foreground/70 hover:text-foreground hover:bg-foreground/10"
                                     }`}
               >
                 {item.name}
@@ -111,4 +111,3 @@ export default function NavigationBar() {
     </header>
   );
 }
-

@@ -86,12 +86,12 @@ export default function Contato() {
         {/* Header */}
         <FadeIn delay={100}>
           <div className="mb-14">
-            <span className="font-mono text-xs text-blue-400 tracking-widest uppercase">
+            <span className="font-mono text-xs text-blue-600 dark:text-blue-400 tracking-widest uppercase">
               ./contato
             </span>
             <h1 className="font-mono text-4xl sm:text-5xl font-bold mt-3 leading-tight">
               Vamos conversar
-              <span className="block text-white/40 text-xl font-normal mt-1">
+              <span className="block text-foreground/60 text-xl font-normal mt-1">
                 disponível para freelas, vagas e parcerias
               </span>
             </h1>
@@ -100,8 +100,8 @@ export default function Contato() {
 
         {/* Intro */}
         <FadeIn delay={200}>
-          <div className="mb-12 border-l-2 border-blue-400/50 pl-6">
-            <p className="font-mono text-white/60 text-sm leading-relaxed">
+          <div className="mb-12 border-l-2 border-blue-600/50 dark:border-blue-400/50 pl-6">
+            <p className="font-mono text-foreground/70 text-sm leading-relaxed">
               Tem um projeto em mente, quer bater um papo sobre tecnologia ou só trocar uma ideia?
               Me chama por qualquer um dos canais abaixo — costumo responder rápido.
             </p>
@@ -112,18 +112,18 @@ export default function Contato() {
         <div className="flex flex-col gap-4 mb-14">
           {contacts.map((contact, i) => (
             <FadeIn key={contact.id} delay={300 + i * 100}>
-              <div className="group p-6 rounded-xl border border-white/10 hover:border-blue-400/40 transition-all duration-200">
+              <div className="group p-6 rounded-xl border border-foreground/10 hover:border-blue-500/50 dark:hover:border-blue-400/40 transition-all duration-200">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
-                    <div className="mt-0.5 text-blue-400 shrink-0">{contact.icon}</div>
+                    <div className="mt-0.5 text-blue-600 dark:text-blue-400 shrink-0">{contact.icon}</div>
                     <div>
-                      <p className="font-mono text-xs text-white/30 uppercase tracking-widest mb-1">
+                      <p className="font-mono text-xs text-foreground/50 uppercase tracking-widest mb-1">
                         {contact.label}
                       </p>
-                      <p className="font-mono text-white font-bold text-sm sm:text-base break-all">
+                      <p className="font-mono text-foreground font-bold text-sm sm:text-base break-all">
                         {contact.value}
                       </p>
-                      <p className="font-mono text-white/40 text-xs mt-1.5">
+                      <p className="font-mono text-foreground/60 text-xs mt-1.5">
                         {contact.description}
                       </p>
                     </div>
@@ -135,7 +135,7 @@ export default function Contato() {
                     href={contact.href}
                     target={contact.id === "linkedin" ? "_blank" : undefined}
                     rel={contact.id === "linkedin" ? "noopener noreferrer" : undefined}
-                    className="font-mono text-xs px-4 py-2 rounded-lg bg-blue-500 hover:bg-blue-400 text-white transition-colors duration-200"
+                    className="font-mono text-xs px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 dark:bg-blue-500 dark:hover:bg-blue-400 text-white transition-colors duration-200"
                   >
                     {contact.action} ↗
                   </a>
@@ -143,7 +143,7 @@ export default function Contato() {
                   {contact.id === "email" && (
                     <button
                       onClick={handleCopyEmail}
-                      className="font-mono text-xs px-4 py-2 rounded-lg border border-white/20 hover:bg-white/10 text-white/60 hover:text-white transition-all duration-200"
+                      className="font-mono text-xs px-4 py-2 rounded-lg border border-foreground/20 hover:bg-foreground/10 text-foreground/70 hover:text-foreground transition-all duration-200"
                     >
                       {copied ? "✓ copiado!" : "copiar e-mail"}
                     </button>
@@ -156,15 +156,15 @@ export default function Contato() {
 
         {/* Footer note */}
         <FadeIn delay={550}>
-          <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <p className="font-mono text-xs text-white/25 leading-relaxed">
+          <div className="border-t border-foreground/10 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <p className="font-mono text-xs text-foreground/50 leading-relaxed">
               Tempo médio de resposta: menos de 24h
             </p>
             <a
               href="https://github.com/nothnada"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs text-white/40 hover:text-blue-400 transition-colors duration-200"
+              className="font-mono text-xs text-foreground/60 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"
             >
               github.com/nothnada ↗
             </a>
